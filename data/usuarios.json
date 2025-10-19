@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1760904390643,
+    "nombre": "refdsf",
+    "dni": "5847583395",
+    "email": "fdfs@dsad",
+    "telefono": "453535",
+    "usuario": "dfds",
+    "contrasena": "$2b$10$f1cuHktV6DMrOiPwqArmTOBZ6133qu/w0shQeKm5zhn6x5YPMH5uy",
+    "curso": "",
+    "createdAt": "2025-10-19T20:06:30.643Z"
+  },
+  {
+    "id": 1760904578637,
+    "nombre": "Prueba Uno",
+    "dni": "12345678",
+    "email": "prueba@local",
+    "telefono": "123",
+    "usuario": "prueba",
+    "contrasena": "$2b$10$OV3YBqRjIu19lZr6r5QynebGiDpuj.nmI.bbL2vj4SE1OPE2qOFZq",
+    "curso": "1A",
+    "createdAt": "2025-10-19T20:09:38.637Z"
+  },
+  {
+    "id": 1760904661796,
+    "nombre": "giuliana outeda",
+    "dni": "5847583395",
+    "email": "fdfs@dsad",
+    "telefono": "453535",
+    "usuario": "1234",
+    "contrasena": "$2b$10$4kA9uiJ398hkCgc8Q/qUXuu8ZU.pNI4n5U3tsZq4n9t/7xYK2b3Q.",
+    "curso": "",
+    "createdAt": "2025-10-19T20:11:01.796Z"
+  },
+  {
+    "id": 1760904828412,
+    "nombre": "Prueba",
+    "dni": "123",
+    "email": "a@b",
+    "telefono": "123",
+    "usuario": "u",
+    "contrasena": "$2b$10$KbuXN3oOQgy4FVtKwJHNGOPNjfaBM.3uT7zHw.oaFJ5NbTmTHQtYm",
+    "curso": "1A",
+    "createdAt": "2025-10-19T20:13:48.412Z"
+  },
+  {
+    "id": 1760905836466,
+    "nombre": "Prueba",
+    "dni": "12345678",
+    "email": "prueba@local",
+    "telefono": "123",
+    "usuario": "prueba",
+    "contrasena": "$2b$10$n8sRWc2jWNrhYyELJ5vYiOAViob9IPqn4j8XggEyqi.9X6sub0Iei",
+    "curso": "1A",
+    "createdAt": "2025-10-19T20:30:36.466Z"
+  }
+]

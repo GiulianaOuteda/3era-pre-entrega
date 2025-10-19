@@ -1,0 +1,125 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ body {
+   margin: 0;
+   padding: 0 40px; /* padding left/right to keep space from the viewport edges */
+  background: linear-gradient(135deg, #3d1010,  #000);
+   min-height: 100vh;
+   background-size: cover;     
+   background-position: center; 
+   background-repeat: no-repeat; 
+      height: auto;     /* permitir scroll vertical */
+      display: block; /* usar flujo normal (no flex centrar) para que la página pueda desplazarse */
+    }
+
+.container {
+  text-align: left;
+  padding: 40px 20px 40px 60px;
+  margin-left: 0;
+  position: relative;
+  /* leave room on the right for the fixed image (600px) + spacing */
+  max-width: calc(100% - 660px);
+      margin-top: 24px;
+}
+
+h1 {
+  font-size: 60px;
+  letter-spacing: 2px;
+  margin-bottom: 20px; /* menos espacio debajo del título */
+  text-align: left;
+  display: block;
+  font-family:Arial, Helvetica, sans-serif;
+  color: #fff;
+  margin-left: 40px;
+      margin-top: 8px; /* mantener el título arriba sin empujar elementos */
+}
+
+button {
+  display: block;
+  width: 440px;      /* botones más largos (ajusta aquí si quieres otro tamaño) */
+  max-width: 90%;    /* fallback responsive */
+      margin: 16px 0 12px 40px; /* alineados a la izquierda dentro del contenedor + espacio abajo */
+  background: #fff;             
+  color: #000;                 
+  border: none;
+  padding: 16px 0;            
+  border-radius: 30px;          
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  font-family:sans-serif;
+  box-shadow: 0px 4px 6px rgba(0,0,0,0.3);
+}
+button:hover {
+    background: #8d8d8d;             
+  
+}
+footer {
+  position: fixed;       
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;         /* Altura de la franja */
+  background-color:#4C0E02; 
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.2); 
+  z-index: 1000;
+}
+
+footer p {
+  color: #fff;
+  font-size: 1rem;
+  margin: 0;
+}
+.logo {
+  position: fixed;       /* Se queda siempre visible */
+  top: 20px;             /* Distancia desde arriba */
+  right: 20px;           /* Distancia desde la derecha */
+  width: 50px;           /* Tamaño de la imagen */
+  height: auto;          /* Mantiene proporción */
+  z-index: 1300; /* aseguramos que el logo quede por encima del header */
+}
+/* Encabezado superior colocado debajo del logo */
+.site-header {
+  position: fixed;
+  top: 20px; /* empezamos al mismo alto que el logo */
+  left: 20px;
+  right: 140px; /* deja espacio para el logo a la derecha */
+  z-index: 600; /* más bajo que el logo */
+  pointer-events: none; /* no interfiere con clicks del logo */
+}
+header {
+background-color: #4C0E02;  /* Color de la franja */
+  height:70px;             /* Altura */
+  width: 100%;
+  position: fixed;          /* Para que quede arriba todo el tiempo */
+  top: 0;
+  left: 0;
+  z-index: 600; /* mantener por debajo del logo */
+}
+main {
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: #400000;
+      padding: 40px; /* menos padding para no amontonar */
+  border-radius: 10px;
+  box-shadow: 0 0 10px #000;
+}
+.foto-derecha {
+      position: absolute; /* ahora se desplaza con la página */
+      top: 140px;
+  right: 40px;
+  width: 600px; /* aumentado: tamaño más grande */
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 900;
+}

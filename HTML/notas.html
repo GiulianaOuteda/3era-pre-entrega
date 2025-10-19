@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carga de nota</title>
+  <link rel="stylesheet" href="../CSS/notas.css">
+   <img src="../HTML/logo.png" alt="Logo" class="logo">
+</head>
+<body>
+  <div class="contenedor-principal">
+    <div class="contenedor-carga">
+      <h2>Carga nota</h2>
+      <div class="form-row">
+        <label>Nombre del alumno/a:
+          <input type="text" id="alumno" placeholder="Ingrese nombre del alumno/a">
+        </label>
+        <label>Curso:
+          <select id="curso" required>
+            <option value="">Curso</option>
+            <option value="7-1">7°1</option>
+            <option value="7-2">7°2</option>
+            <option value="7-3">7°3</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Materia:
+          <select id="materia" required>
+            <option value="">Materia</option>
+            <option value="programacion">Programación</option>
+            <option value="redes">Redes</option>
+            <option value="hardware">Hardware</option>
+            <option value="software">Software</option>
+            <option value="asistencia">Asistencia</option>
+          </select>
+        </label>
+        <label>Notas:
+          <select id="notas" required>
+            <option value="">Notas</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Informe:
+          <select id="informe" required>
+            <option value="">Informe</option>
+            <option value="1er informe">1er informe</option>
+            <option value="2do informe">2do informe</option>
+            <option value="1er cuatrimestre">1er cuatrimestre</option>
+            <option value="2do cuatrimestre">2do cuatrimestre</option>
+            <option value="nota final">Nota Final</option>
+            <option value="rec dic">Rec.Dic</option>
+            <option value="red feb">Red.Feb</option>
+          </select>
+        </label>
+      </div>
+      <div class="botones">
+        <button onclick="window.location.href='index.html'">Inicio</button>
+        <button type="button" onclick="cargarNota()">Cargar Nota</button>
+      </div>
+    </div>
+    <div class="contenedor-resultado" id="resultado">
+      <h2>Resultado de la carga de notas</h2>
+      <!-- Aquí se mostrará el resultado -->
+    </div>
+  </div>
+  <footer>
+    <p>&copy; Derechos de autor © 2025 Desarrollado por gmo.</p>
+  </footer>
+  <script src="../JS/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1760837943574,
+    "alumno": "giuliana outeda",
+    "materia": "software",
+    "curso": "7-1",
+    "notas": "8",
+    "informe": "2doinforme",
+    "createdAt": "2025-10-19T01:39:03.574Z"
+  },
+  {
+    "id": 1760839394173,
+    "alumno": "miguel gonzalez",
+    "materia": "software",
+    "curso": "7-2",
+    "notas": "10",
+    "informe": "1erinforme",
+    "createdAt": "2025-10-19T02:03:14.173Z"
+  },
+  {
+    "id": 1760839492850,
+    "alumno": "miguel gonzalez",
+    "materia": "redes",
+    "curso": "7-1",
+    "notas": "10",
+    "informe": "1erinforme",
+    "createdAt": "2025-10-19T02:04:52.850Z"
+  }
+]

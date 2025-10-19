@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title> Boletín Digital</title>
+  <link rel="stylesheet" href="../CSS/inicio.css">
+</head>
+<body>
+    <img src="../HTML/logo.png" alt="Logo" class="logo">
+  <header></header>
+  <img src="imagen.png" class="foto-derecha" alt="Foto decorativa">
+  <div class="container">
+    <h1>Boletin Digital</h1>
+    <button onclick="window.location.href='registro.html'">Registrarse</button>
+    <button onclick="window.location.href='grupos.html'">Grupos</button>
+    <button onclick="window.location.href='consultas.html'">Consultas</button>
+  </div>
+  <footer>
+    <p>&copy; Derechos de autor 2025 Desarrollado por gmo.</p>
+  </footer>
+  <script>
+     const API_BASE = 'http://localhost:3000/api';
+     async function checkBackend() {
+    try {
+      const res = await fetch(`${API_BASE}/ping`);
+      if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+      const json = await res.json();
+      console.log('Backend OK:', json);
+    } catch (err) {
+      console.error('Error conectando al backend:', err);
+    }
+  }
+
+  async function apiRegister(payload) {
+    const res = await fetch(`${API_BASE}/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw res;
+    return res.json();
+  }
+
+  async function apiGetGroups() {
+    const res = await fetch(`${API_BASE}/groups`);
+    if (!res.ok) throw res;
+    return res.json();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    checkBackend();
+
+    document.getElementById('btn-registrarse').addEventListener('submit', async () => {
+      // ejemplo: enviar datos de prueba; reemplaza por valores de tu formulario
+      const payload = { name: 'Nombre demo', email: 'demo@example.com' };
+      try {
+        const data = await apiRegister(payload);
+        console.log('Registro exitoso:', data);
+        window.location.href = 'registro.html';
+      } catch (err) {
+        console.error('Error en registro:', err);
+        alert('No fue posible registrar. Revisa la consola.');
+      }
+    });
+
+    document.getElementById('btn-grupos').addEventListener('click', async () => {
+      try {
+        const groups = await apiGetGroups();
+        console.log('Grupos:', groups);
+        window.location.href = 'grupos.html';
+      } catch (err) {
+        console.warn('No se pudieron obtener grupos, redirigiendo de todas formas.', err);
+        window.location.href = 'grupos.html';
+      }
+    });
+
+    document.getElementById('btn-consultas').addEventListener('click', () => {
+      window.location.href = 'consultas.html';
+    });
+  });
+  </script>
+</body>
+</html>

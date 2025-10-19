@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Boletín Digital</title>
+  <link rel="stylesheet" href="../CSS/registro.css">
+</head>
+<body>
+  <img src="../HTML/logo.png" alt="Logo" class="logo">
+    <header></header>
+  <div class="container">
+    <h1>Registrarse al Boletin Digital</h1>
+  <main class="form-container">
+ <form id="registerForm">
+  <div class="form-group">
+    <label>Nombre y Apellido:</label>
+    <input type="text" id="alumno" name="alumno" placeholder="Ingrese el nombre y apellido del alumno/a" required>
+  <div class="form-group" style> 
+    <label for="materia">Materia:</label>
+    <select id="materia" name="materia" required>
+      <option value="">Selecciona una materia</option>
+      <option value="software">Software</option>
+      <option value="hardware">Hardware</option>
+      <option value="programacion">Programación</option>
+      <option value="redes">Redes</option>
+      <option value="asistencia">Asistencia</option>
+      <option value="practicas">Prácticas Profesionalizantes</option>
+      </select>
+  </div>
+  <div class="form-group" style> 
+    <label for="curso">Curso:</label>
+    <select id="curso" name="curso" required>
+      <option value="">Selecciona un curso</option>
+      <option value="7-1">7°1</option>
+      <option value="7-2">7°2</option>
+      <option value="7-3">7°3</option>
+    </select>
+  </div>
+<div class="form-group" style> 
+    <label for="notas">Notas:</label>
+    <select id="notas" name="notas" required>
+      <option value="">Seleccione una nota</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+      <option value="8">8</option>
+      <option value="9">9</option>
+      <option value="10">10</option>
+    </select>
+  </div>
+  <div class="form-group" style> 
+    <label for="infome">Informe:</label>
+    <select id="informe" name="informe" required>
+      <option value="">Selecciona el informe </option>
+      <option value="1er informe">1er informe </option>
+      <option value="2do informe">2do informe </option>
+      <option value="1er cuatrimestre">1er cuatrimestre </option>
+      <option value="2do cuatrimestre">2do cuatrimestre </option>
+      <option value="nota final">Nota final </option>
+      <option value="Rec.Dic">Rec. Dic </option>
+      <option value="Rec.Feb">Rec.Feb </option>
+    </select>
+  </div>
+  <button onclick="window.location.href='boletin_resultados.html'">Visualizar Nota</button>
+</form>
+  </main>
+  <footer>
+    <p>&copy; Derechos de autor © 2025 Desarrollado por gmo.</p>
+  </footer>
+  <script>
+  document.getElementById('registerForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const alumno = document.getElementById('alumno').value.trim();
+    const materia = document.getElementById('materia').value;
+    const curso = document.getElementById('curso').value;
+    const notas = document.getElementById('notas').value;
+    const informe = document.getElementById('informe').value;
+
+    const payload = { alumno, materia, curso, notas, informe };
+
+    try {
+      const res = await fetch('http://localhost:3000/api/boletin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      // Si el servidor responde con error no JSON, leer texto para diagnosticar
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(`HTTP ${res.status} - ${txt}`);
+      }
+      const data = await res.json().catch(() => { throw new Error('Respuesta inválida del servidor (no JSON)'); });
+      if (data && data.ok) {
+        alert('Registro guardado correctamente');
+        // Redirigir a la página de resultados
+        window.location.href = '/HTML/boletin_resultados.html';
+      } else {
+        alert('Error: ' + (data && data.error ? data.error : 'No se pudo guardar'));
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Error de red al enviar datos');
+    }
+  });
+  </script>
+  </html>
